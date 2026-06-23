@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>ACE • Associate Cloud Engineer - Flashcards</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f2f5f9;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .app-container {
+      max-width: 820px;
+      width: 100%;
+      background: white;
+      border-radius: 36px;
+      box-shadow: 0 12px 40px rgba(0,20,50,0.12);
+      padding: 20px 18px 30px;
+      transition: all 0.2s;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #e8edf5;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #3a6a8b;
+      margin-left: auto;
+      background: #eef4fc;
+      padding: 4px 14px;
+      border-radius: 30px;
+    }
+    .badge-gcp {
+      background: #1a73e8;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+    .lang-toggle {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: #eef2f7;
+      border: none;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1a3a5a;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .lang-btn.active {
+      background: #1a73e8;
+      color: white;
+      box-shadow: 0 4px 8px rgba(26,115,232,0.25);
+    }
+    .card-container {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 16px 14px 20px;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+    }
+    .flashcard {
+      background: #fafcff;
+      border-radius: 28px;
+      padding: 28px 18px 30px;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.06);
+      border: 1px solid #eef3fa;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+    .card-question {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #0d2f4a;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+    .card-answer {
+      font-size: 1.1rem;
+      color: #1b3b5a;
+      background: #e8f0fe;
+      padding: 18px 16px;
+      border-radius: 20px;
+      border-left: 5px solid #1a73e8;
+      line-height: 1.6;
+      margin: 12px 0 8px;
+      word-break: break-word;
+    }
+    .card-tip {
+      background: #f1f7fe;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 12px 0 6px;
+      font-size: 0.95rem;
+      border: 1px dashed #8bb3e0;
+      color: #10436b;
+    }
+    .card-tip strong {
+      color: #0b2b4a;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: white;
+      border: 1px solid #d4deec;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1d3d5e;
+      cursor: pointer;
+      transition: all 0.12s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: #1a73e8;
+      border: 1px solid #1a73e8;
+      color: white;
+      box-shadow: 0 4px 10px rgba(26,115,232,0.25);
+    }
+    .btn-primary:hover {
+      background: #1558b0;
+      transform: scale(0.97);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #c8d6e8;
+    }
+    .btn-outline:hover {
+      background: #e3ebf6;
+    }
+    .btn-success {
+      background: #1e8e3e;
+      border: 1px solid #1e8e3e;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #166b2e;
+    }
+    .counter {
+      font-size: 0.95rem;
+      color: #3a5b78;
+      background: #f0f4fa;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #dde6f0;
+      border-radius: 10px;
+      margin: 16px 0 10px;
+    }
+    .progress-fill {
+      height: 6px;
+      background: #1a73e8;
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.2s;
+    }
+    .footer-info {
+      margin-top: 30px;
+      font-size: 0.85rem;
+      color: #3e5f7a;
+      background: #f4f8ff;
+      padding: 18px 16px;
+      border-radius: 28px;
+      border: 1px solid #e1eaf5;
+    }
+    .gcloud-tip {
+      background: #e5edf9;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 12px 0 4px;
+      font-family: 'SF Mono', 'Cascadia Code', monospace;
+      font-size: 0.9rem;
+      border-left: 3px solid #0b5e9e;
+      color: #003b6a;
+      word-break: break-word;
+    }
+    @media (max-width: 550px) {
+      .app-container { padding: 12px; }
+      h1 { font-size: 1.5rem; }
+      .card-question { font-size: 1.2rem; }
+      .btn { padding: 8px 14px; font-size: 0.9rem; }
+      .lang-btn { padding: 4px 12px; font-size: 0.8rem; }
+    }
+    .badge-icon {
+      background: #d2e3fc;
+      border-radius: 40px;
+      padding: 2px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0f3b66;
+    }
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: #5b6f82;
+      font-size: 0.9rem;
+      padding: 12px 0 8px;
+      border-top: 1px solid #dde6f0;
+      width: 100%;
+      max-width: 820px;
+    }
+    footer a {
+      color: #1a5f9e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .copyright {
+      color: #4f6a84;
+    }
+    .real-world-example {
+      background: #e8f3e8;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 12px 0 6px;
+      border-left: 4px solid #1e8e3e;
+      font-size: 0.95rem;
+      color: #14522b;
+    }
+    .real-world-example strong {
+      color: #0a3d1a;
+    }
+    /* Score section */
+    .score-section {
+      background: #f0f7ff;
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-top: 24px;
+      border: 2px solid #cfe2f8;
+      display: none;
+    }
+    .score-section.visible {
+      display: block;
+    }
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .score-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1a73e8;
+    }
+    .score-label {
+      font-weight: 600;
+      color: #0b2b4a;
+    }
+    .study-tips {
+      background: #fafcff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid #dce6f2;
+      margin-top: 10px;
+    }
+    .study-tips h4 {
+      color: #0b2b4a;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .study-tips ul {
+      list-style: none;
+      padding: 0;
+    }
+    .study-tips li {
+      padding: 4px 0;
+      font-size: 0.95rem;
+      color: #1f4970;
+      border-bottom: 1px solid #edf3fa;
+    }
+    .study-tips li:last-child {
+      border-bottom: none;
+    }
+    .study-tips li::before {
+      content: "📌 ";
+      font-weight: 600;
+    }
+    .reset-score-btn {
+      background: #e8f0fe;
+      border: 1px solid #b8cfe8;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #1a4d7a;
+    }
+    .reset-score-btn:hover {
+      background: #d4e2f8;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header style="display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 6px;">
+    <h1 style="border: none; padding-bottom: 4px; margin-bottom: 2px;">
+      <span>📘 ACE • Cloud Engineer</span>
+      <span class="badge-gcp">GCP 2026</span>
+    </h1>
+    <div style="display: flex; gap: 6px; align-items: center;">
+      <span class="badge-icon">Capítulo 1</span>
+    </div>
+  </header>
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="pt" id="langPt">🇧🇷 Português</button>
+    <button class="lang-btn" data-lang="en" id="langEn">🇺🇸 English</button>
+  </div>
+
+  <div class="card-container">
+    <div class="flashcard" id="flashcard">
+      <div class="card-question" id="questionText">Carregando questão...</div>
+      <div class="card-answer" id="answerText" style="display: none;"></div>
+      <div id="extraContent"></div>
+      <div class="action-row">
+        <div class="btn-group">
+          <button class="btn btn-outline" id="showAnswerBtn">🔍 Ver Resposta</button>
+          <button class="btn btn-outline" id="nextBtn">▶ Próximo</button>
+          <button class="btn btn-outline" id="prevBtn">◀ Anterior</button>
+        </div>
+        <span class="counter" id="counter">1 / 20</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+    </div>
+
+    <!-- área de dicas e comandos gcloud -->
+    <div style="margin-top: 20px; background: #f6faff; border-radius: 24px; padding: 14px 16px; border: 1px solid #e4edf8;">
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+        <span style="font-weight: 600; color: #0c2f4a;">💡 Dica ACE</span>
+        <span style="background: #dae6f7; padding: 2px 14px; border-radius: 40px; font-size: 0.75rem; font-weight: 600;">gcloud CLI</span>
+        <span style="margin-left: auto; font-size: 0.8rem; color: #3a5b78;">Acertos: <span id="scoreDisplay">0</span>/<span id="totalCards">20</span></span>
+      </div>
+      <div id="gcloudTip" class="gcloud-tip">
+        <code>gcloud compute instances create</code> — comando essencial para criar VMs.
+      </div>
+      <div id="extraNote" style="margin-top: 8px; font-size: 0.9rem; color: #1f4970; background: #e3edfa; padding: 6px 14px; border-radius: 30px;">
+        📋 <strong>Dica para quem não tem experiência com outras nuvens:</strong> comece com Compute Engine e Cloud Storage, que são os serviços mais fundamentais. Em empresas, esses serviços são usados para hospedar aplicações web (frontend/backend) e armazenar arquivos estáticos, como imagens e vídeos.
+      </div>
+    </div>
+
+    <!-- Seção de Pontuação e Dicas de Estudo -->
+    <div class="score-section" id="scoreSection">
+      <div class="score-row">
+        <div>
+          <span class="score-label">✅ Pontuação total</span>
+          <span class="score-number" id="finalScore">0</span>
+          <span style="font-size:1.1rem; color:#0b2b4a;"> / <span id="finalTotal">20</span></span>
+        </div>
+        <button class="reset-score-btn" id="resetScoreBtn">🔄 Reiniciar</button>
+      </div>
+      <div class="study-tips">
+        <h4>📚 Módulos para revisar com base nos seus acertos:</h4>
+        <ul id="studyTipsList">
+          <li>Responda todas as perguntas para ver as recomendações.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;margin-top:40px;color:#777;">
+    Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+    <span class="copyright">© English VClass • Edson D'Aguiar</span>
+    • Contato para Aulas: <a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // ----- DADOS DOS FLASHCARDS (Capítulo 1) BILÍNGUE -----
+    const flashcards = [
+      {
+        id: 1,
+        module: "Compute Engine - VMs",
+        pt: {
+          pergunta: "O que é um Virtual Machine (VM) no Google Cloud?",
+          resposta: "Uma unidade básica de computação que emula um servidor físico, com sistema operacional próprio.",
+          dica: "VM oferece controle total, como um servidor no seu escritório.",
+          exemplo: "Uma startup de e-commerce usa VMs para hospedar o frontend e o backend. Cada VM é configurada com Linux e NGINX, permitindo escalar horizontalmente conforme a demanda de acessos."
+        },
+        en: {
+          pergunta: "What is a Virtual Machine (VM) in Google Cloud?",
+          resposta: "A basic unit of computing that emulates a physical server with its own operating system.",
+          dica: "VMs give you full control, like a server in your office.",
+          exemplo: "An e-commerce startup uses VMs to host frontend and backend. Each VM runs Linux and NGINX, allowing horizontal scaling as traffic grows."
+        },
+        gcloud: "gcloud compute instances create my-vm --zone=us-central1-a"
+      },
+      {
+        id: 2,
+        module: "Cloud Storage",
+        pt: {
+          pergunta: "Qual é a principal vantagem do Cloud Storage (object storage)?",
+          resposta: "Armazenamento durável e escalável, com replicação entre regiões e acesso via URL.",
+          dica: "Ideal para arquivos estáticos, backups e dados com acesso global.",
+          exemplo: "Uma empresa de mídia armazena vídeos e imagens no Cloud Storage. Os arquivos são acessados por milhões de usuários globalmente, com baixa latência e alta durabilidade."
+        },
+        en: {
+          pergunta: "What is the main advantage of Cloud Storage (object storage)?",
+          resposta: "Durable and scalable storage, with replication across regions and URL access.",
+          dica: "Ideal for static files, backups, and globally accessed data.",
+          exemplo: "A media company stores videos and images in Cloud Storage. Files are accessed by millions of users worldwide with low latency and high durability."
+        },
+        gcloud: "gsutil mb gs://my-bucket"
+      },
+      {
+        id: 3,
+        module: "Caching - Memorystore",
+        pt: {
+          pergunta: "O que são 'caches' no contexto de armazenamento em nuvem?",
+          resposta: "Armazenamento em memória (ex: Memorystore) que oferece latência sub-milissegundo, mas é volátil.",
+          dica: "Use caches para dados frequentemente acessados, como resultados de consultas.",
+          exemplo: "Um aplicativo de delivery usa Redis (Memorystore) para armazenar sessões de usuário e geolocalização de entregadores, reduzindo o tempo de resposta de 200ms para 15ms."
+        },
+        en: {
+          pergunta: "What are 'caches' in the cloud storage context?",
+          resposta: "In-memory storage (e.g., Memorystore) offering sub-millisecond latency, but volatile.",
+          dica: "Use caches for frequently accessed data, like query results.",
+          exemplo: "A delivery app uses Redis (Memorystore) to store user sessions and driver locations, reducing response time from 200ms to 15ms."
+        },
+        gcloud: "gcloud redis instances create my-cache --size=5 --region=us-central1"
+      },
+      {
+        id: 4,
+        module: "Compute Engine - GPUs",
+        pt: {
+          pergunta: "Qual serviço é usado para máquinas virtuais com GPUs no Google Cloud?",
+          resposta: "Compute Engine, com famílias de máquinas como 'N1' com GPUs NVIDIA.",
+          dica: "Ideal para machine learning e processamento intensivo.",
+          exemplo: "Uma fintech usa VMs com GPUs T4 para treinar modelos de detecção de fraudes em tempo real, processando 50 mil transações por segundo."
+        },
+        en: {
+          pergunta: "Which service is used for VMs with GPUs in Google Cloud?",
+          resposta: "Compute Engine, with machine families like 'N1' with NVIDIA GPUs.",
+          dica: "Ideal for machine learning and intensive processing.",
+          exemplo: "A fintech uses T4 GPU VMs to train fraud detection models in real-time, processing 50k transactions per second."
+        },
+        gcloud: "gcloud compute instances create gpu-vm --accelerator=type=nvidia-tesla-t4,count=1"
+      },
+      {
+        id: 5,
+        module: "Instance Groups - Autoscaling",
+        pt: {
+          pergunta: "O que é um 'managed instance group'?",
+          resposta: "Conjunto de VMs idênticas gerenciadas como uma unidade, com auto-scaling e load balancing.",
+          dica: "Garante alta disponibilidade e escalabilidade.",
+          exemplo: "Uma plataforma de streaming usa managed instance groups para escalar automaticamente de 5 para 50 VMs durante horários de pico (ex: finais de campeonatos esportivos)."
+        },
+        en: {
+          pergunta: "What is a 'managed instance group'?",
+          resposta: "Set of identical VMs managed as a unit, with auto-scaling and load balancing.",
+          dica: "Ensures high availability and scalability.",
+          exemplo: "A streaming platform uses managed instance groups to scale from 5 to 50 VMs during peak hours (e.g., sports finals)."
+        },
+        gcloud: "gcloud compute instance-groups managed create my-group --base-instance-name=vm --size=3"
+      },
+      {
+        id: 6,
+        module: "Pricing & Cost Optimization",
+        pt: {
+          pergunta: "O que diferencia o modelo 'pay-as-you-go' no Google Cloud?",
+          resposta: "Você paga apenas pelo que usa, com cobrança por segundo (mínimo de 1 minuto) sem compromissos de longo prazo.",
+          dica: "Permite elasticidade e otimização de custos.",
+          exemplo: "Uma consultoria de dados usa VMs preemptíveis para processamento noturno de grandes volumes, reduzindo custos em 70% comparado a instâncias on-demand."
+        },
+        en: {
+          pergunta: "What differentiates the 'pay-as-you-go' model in Google Cloud?",
+          resposta: "You pay only for what you use, billed per second (1-minute minimum) with no long-term commitments.",
+          dica: "Enables elasticity and cost optimization.",
+          exemplo: "A data consultancy uses preemptible VMs for overnight batch processing, cutting costs by 70% compared to on-demand instances."
+        },
+        gcloud: "gcloud compute instances create --machine-type=e2-standard-2 --preemptible"
+      },
+      {
+        id: 7,
+        module: "Specialized Services - AI/ML",
+        pt: {
+          pergunta: "O que são 'specialized services' no Google Cloud? Dê exemplos.",
+          resposta: "Serviços serverless com API para funções específicas: AutoML, Natural Language, Speech-to-Text.",
+          dica: "Não requerem gerenciamento de servidores.",
+          exemplo: "Uma seguradora usa a API Natural Language para analisar sinistros e extrair automaticamente dados de documentos, reduzindo o tempo de processamento de 2 dias para 20 minutos."
+        },
+        en: {
+          pergunta: "What are 'specialized services' in Google Cloud? Give examples.",
+          resposta: "Serverless services with API for specific functions: AutoML, Natural Language, Speech-to-Text.",
+          dica: "No server management required.",
+          exemplo: "An insurance company uses Natural Language API to analyze claims and extract data from documents, reducing processing from 2 days to 20 minutes."
+        },
+        gcloud: "gcloud ml language analyze-entities --content='Google Cloud is amazing'"
+      },
+      {
+        id: 8,
+        module: "Cloud Storage - Regional vs Multiregional",
+        pt: {
+          pergunta: "Qual a diferença entre 'regional' e 'multiregional' storage?",
+          resposta: "Regional mantém objetos em uma região (menor latência/custo). Multiregional replica em várias regiões (maior disponibilidade).",
+          dica: "Multiregional é indicado para acesso global.",
+          exemplo: "Uma empresa com sede no Brasil e clientes na América Latina usa regional storage (us-east1) para reduzir custos, enquanto mantém backups multiregionais para disaster recovery."
+        },
+        en: {
+          pergunta: "What's the difference between 'regional' and 'multiregional' storage?",
+          resposta: "Regional keeps objects in one region (lower latency/cost). Multiregional replicates across regions (higher availability).",
+          dica: "Multiregional is recommended for global access.",
+          exemplo: "A company based in Brazil with clients in Latin America uses regional storage (us-east1) to reduce costs, while keeping multiregional backups for disaster recovery."
+        },
+        gcloud: "gsutil mb -l us-east1 gs://my-regional-bucket"
+      },
+      {
+        id: 9,
+        module: "Preemptible VMs",
+        pt: {
+          pergunta: "O que são 'preemptible VMs' e qual sua vantagem?",
+          resposta: "VMs de curta duração (até 24h) com desconto de ~80%, mas podem ser encerradas a qualquer momento.",
+          dica: "Use para workloads tolerantes a falhas, como batch processing.",
+          exemplo: "Uma empresa de biotecnologia usa preemptible VMs para simulações de docking molecular, executando 10 mil jobs por noite com custo 80% menor que VMs regulares."
+        },
+        en: {
+          pergunta: "What are 'preemptible VMs' and their advantage?",
+          resposta: "Short-lived VMs (up to 24h) with ~80% discount, but can be terminated anytime.",
+          dica: "Use for fault-tolerant workloads like batch processing.",
+          exemplo: "A biotech company uses preemptible VMs for molecular docking simulations, running 10k jobs nightly at 80% lower cost than regular VMs."
+        },
+        gcloud: "gcloud compute instances create preemptible-vm --preemptible"
+      },
+      {
+        id: 10,
+        module: "VPC - Virtual Private Cloud",
+        pt: {
+          pergunta: "O que é um VPC (Virtual Private Cloud)?",
+          resposta: "Rede virtual isolada que abrange recursos do Google Cloud, com sub-redes e regras de firewall.",
+          dica: "Permite comunicação segura entre recursos.",
+          exemplo: "Um banco usa VPC com sub-redes separadas para frontend, backend e banco de dados, garantindo isolamento e segurança com regras de firewall restritas."
+        },
+        en: {
+          pergunta: "What is a VPC (Virtual Private Cloud)?",
+          resposta: "Isolated virtual network spanning Google Cloud resources, with subnets and firewall rules.",
+          dica: "Enables secure communication between resources.",
+          exemplo: "A bank uses VPC with separate subnets for frontend, backend, and database, ensuring isolation and security with strict firewall rules."
+        },
+        gcloud: "gcloud compute networks create my-vpc --subnet-mode=custom"
+      },
+      {
+        id: 11,
+        module: "Compute Services - Overview",
+        pt: {
+          pergunta: "Quais são os principais tipos de serviços de computação no GCP?",
+          resposta: "Compute Engine (IaaS), Kubernetes Engine (orquestração), App Engine/Cloud Run (serverless) e Cloud Functions (event-driven).",
+          dica: "Escolha de acordo com o nível de controle desejado.",
+          exemplo: "Uma empresa de logística usa GKE para microsserviços, Cloud Functions para processamento de eventos de rastreio e Compute Engine para bancos de dados legados."
+        },
+        en: {
+          pergunta: "What are the main compute services in GCP?",
+          resposta: "Compute Engine (IaaS), Kubernetes Engine (orchestration), App Engine/Cloud Run (serverless), and Cloud Functions (event-driven).",
+          dica: "Choose based on the level of control desired.",
+          exemplo: "A logistics company uses GKE for microservices, Cloud Functions for tracking events, and Compute Engine for legacy databases."
+        },
+        gcloud: "gcloud services enable compute.googleapis.com"
+      },
+      {
+        id: 12,
+        module: "Cloud Run - Serverless Containers",
+        pt: {
+          pergunta: "O que é Cloud Run?",
+          resposta: "Serviço serverless para executar containers stateless, com escalonamento automático e cobrança por uso.",
+          dica: "Alternativa mais simples ao GKE para containers.",
+          exemplo: "Um portal de notícias usa Cloud Run para servir APIs de conteúdo, escalando de 0 a 200 instâncias durante picos de audiência (ex: cobertura de eventos ao vivo)."
+        },
+        en: {
+          pergunta: "What is Cloud Run?",
+          resposta: "Serverless service to run stateless containers, with automatic scaling and pay-per-use.",
+          dica: "Simpler alternative to GKE for containers.",
+          exemplo: "A news portal uses Cloud Run for content APIs, scaling from 0 to 200 instances during live event coverage."
+        },
+        gcloud: "gcloud run deploy my-service --image=gcr.io/my-project/my-image"
+      },
+      {
+        id: 13,
+        module: "Firewall Rules - VPC Security",
+        pt: {
+          pergunta: "O que são 'firewall rules' no contexto de VPC?",
+          resposta: "Regras que controlam tráfego de entrada/saída com base em IP, porta e protocolo. São stateful.",
+          dica: "Use para restringir acesso a recursos.",
+          exemplo: "Uma empresa de saúde restringe acesso ao banco de dados via firewall, permitindo apenas conexões do backend (porta 3306) e bloqueando IPs externos."
+        },
+        en: {
+          pergunta: "What are 'firewall rules' in the VPC context?",
+          resposta: "Rules that control ingress/egress traffic based on IP, port, and protocol. They are stateful.",
+          dica: "Use to restrict access to resources.",
+          exemplo: "A healthcare company restricts database access via firewall, allowing only backend connections (port 3306) and blocking external IPs."
+        },
+        gcloud: "gcloud compute firewall-rules create allow-ssh --allow=tcp:22"
+      },
+      {
+        id: 14,
+        module: "Autoscaling",
+        pt: {
+          pergunta: "Como funciona o 'autoscaling' no Google Cloud?",
+          resposta: "Adiciona ou remove VMs automaticamente com base em métricas (CPU, load balancing, filas).",
+          dica: "Evita ociosidade e garante performance.",
+          exemplo: "Uma plataforma de e-commerce usa autoscaling baseado em CPU: quando atinge 70% de uso, novas VMs são adicionadas para manter o tempo de resposta abaixo de 500ms."
+        },
+        en: {
+          pergunta: "How does 'autoscaling' work in Google Cloud?",
+          resposta: "Automatically adds or removes VMs based on metrics (CPU, load balancing, queues).",
+          dica: "Avoids idle resources and ensures performance.",
+          exemplo: "An e-commerce platform uses CPU-based autoscaling: when CPU hits 70%, new VMs are added to keep response time below 500ms."
+        },
+        gcloud: "gcloud compute instance-groups managed set-autoscaling my-group --max-num-replicas=10"
+      },
+      {
+        id: 15,
+        module: "Cloud Storage - Nearline vs Coldline",
+        pt: {
+          pergunta: "Qual a diferença entre 'nearline' e 'coldline' storage?",
+          resposta: "Nearline: acesso < 1x/mês. Coldline: acesso < 1x/90 dias. Ambos têm custo menor que Standard, mas com taxas de recuperação.",
+          dica: "Escolha de acordo com a frequência de acesso.",
+          exemplo: "Uma empresa de arquivos jurídicos usa Coldline para armazenar processos encerrados (acesso anual) e Nearline para documentos semestrais, economizando 60% em custos de armazenamento."
+        },
+        en: {
+          pergunta: "What's the difference between 'nearline' and 'coldline' storage?",
+          resposta: "Nearline: accessed < once/month. Coldline: accessed < once/90 days. Both have lower cost than Standard, but with retrieval fees.",
+          dica: "Choose based on access frequency.",
+          exemplo: "A legal firm uses Coldline for closed cases (yearly access) and Nearline for semi-annual documents, saving 60% on storage costs."
+        },
+        gcloud: "gsutil mb -c nearline gs://my-nearline-bucket"
+      },
+      {
+        id: 16,
+        module: "Cloud Interconnect",
+        pt: {
+          pergunta: "O que é o Cloud Interconnect?",
+          resposta: "Serviço para conexão dedicada entre sua rede on-premise e o Google Cloud, com alta largura de banda.",
+          dica: "Alternativa ao VPN para transferências grandes.",
+          exemplo: "Uma empresa de mídia usa Dedicated Interconnect (10 Gbps) para migrar 5 PB de dados de vídeo para o Cloud Storage em menos de 30 dias."
+        },
+        en: {
+          pergunta: "What is Cloud Interconnect?",
+          resposta: "Service for dedicated connection between your on-premise network and Google Cloud, with high bandwidth.",
+          dica: "Alternative to VPN for large transfers.",
+          exemplo: "A media company uses Dedicated Interconnect (10 Gbps) to migrate 5 PB of video data to Cloud Storage in under 30 days."
+        },
+        gcloud: "gcloud compute interconnects describe my-interconnect"
+      },
+      {
+        id: 17,
+        module: "Resource Management - Labels",
+        pt: {
+          pergunta: "O que são 'labels' em recursos do GCP?",
+          resposta: "Pares chave-valor para organização e filtragem de recursos (ex: ambiente=produção).",
+          dica: "Útil para rastreamento de custos e gestão.",
+          exemplo: "Uma equipe de DevOps usa labels ('team=finance', 'env=prod') para rastrear custos por departamento e automatizar políticas de backup."
+        },
+        en: {
+          pergunta: "What are 'labels' in GCP resources?",
+          resposta: "Key-value pairs for organization and filtering (e.g., environment=production).",
+          dica: "Useful for cost tracking and management.",
+          exemplo: "A DevOps team uses labels ('team=finance', 'env=prod') to track costs by department and automate backup policies."
+        },
+        gcloud: "gcloud compute instances add-labels my-vm --labels=env=dev"
+      },
+      {
+        id: 18,
+        module: "Cloud CDN - Content Delivery",
+        pt: {
+          pergunta: "O que é o Cloud CDN?",
+          resposta: "Rede de entrega de conteúdo que armazena em cache conteúdo estático em pontos de presença globais para baixa latência.",
+          dica: "Melhora a experiência de usuários globais.",
+          exemplo: "Uma plataforma de educação online usa Cloud CDN para distribuir vídeos e materiais, reduzindo latência de 800ms para 150ms para usuários na Ásia e América do Sul."
+        },
+        en: {
+          pergunta: "What is Cloud CDN?",
+          resposta: "Content delivery network that caches static content at global points of presence for low latency.",
+          dica: "Improves experience for global users.",
+          exemplo: "An online education platform uses Cloud CDN for videos and materials, reducing latency from 800ms to 150ms for users in Asia and South America."
+        },
+        gcloud: "gcloud compute backend-buckets create my-cdn --bucket-name=my-bucket"
+      },
+      {
+        id: 19,
+        module: "Security - Encryption (CMEK)",
+        pt: {
+          pergunta: "Como o Google Cloud garante a segurança dos dados em repouso?",
+          resposta: "Criptografia por padrão em todos os serviços de armazenamento (persistent disks, Cloud Storage, etc.), com opção de chaves gerenciadas pelo cliente (CMEK).",
+          dica: "A criptografia é automática e transparente.",
+          exemplo: "Um banco utiliza CMEK para criptografar dados de clientes no Cloud SQL, atendendo a requisitos regulatórios (LGPD) e auditando todas as operações de chave."
+        },
+        en: {
+          pergunta: "How does Google Cloud ensure data-at-rest security?",
+          resposta: "Encryption by default in all storage services (persistent disks, Cloud Storage, etc.), with customer-managed keys (CMEK) option.",
+          dica: "Encryption is automatic and transparent.",
+          exemplo: "A bank uses CMEK to encrypt customer data in Cloud SQL, meeting regulatory requirements (LGPD) and auditing all key operations."
+        },
+        gcloud: "gcloud kms keys create my-key --location=global"
+      },
+      {
+        id: 20,
+        module: "Cloud Armor - DDoS Protection",
+        pt: {
+          pergunta: "O que é o Cloud Armor?",
+          resposta: "Serviço de segurança que protege aplicações contra ataques DDoS e oferece regras de filtragem (WAF).",
+          dica: "Usado com o HTTP(S) Load Balancer.",
+          exemplo: "Uma empresa de jogos usa Cloud Armor com regras WAF para bloquear ataques SQL Injection e DDoS, protegendo 5 milhões de usuários ativos diários."
+        },
+        en: {
+          pergunta: "What is Cloud Armor?",
+          resposta: "Security service that protects applications against DDoS attacks and offers filtering rules (WAF).",
+          dica: "Used with HTTP(S) Load Balancer.",
+          exemplo: "A gaming company uses Cloud Armor with WAF rules to block SQL Injection and DDoS attacks, protecting 5 million daily active users."
+        },
+        gcloud: "gcloud compute security-policies create my-policy"
+      }
+    ];
+
+    // ----- Estado -----
+    let currentIndex = 0;
+    let currentLang = 'pt';
+    const total = flashcards.length;
+    let answerVisible = false;
+    let score = 0;
+    let answeredCards = new Array(total).fill(false); // false = não respondeu / errou, true = acertou
+
+    // DOM elements
+    const questionEl = document.getElementById('questionText');
+    const answerEl = document.getElementById('answerText');
+    const extraContent = document.getElementById('extraContent');
+    const gcloudTipEl = document.getElementById('gcloudTip');
+    const extraNoteEl = document.getElementById('extraNote');
+    const counterEl = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
+    const showAnswerBtn = document.getElementById('showAnswerBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const langPt = document.getElementById('langPt');
+    const langEn = document.getElementById('langEn');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const totalCardsSpan = document.getElementById('totalCards');
+    const scoreSection = document.getElementById('scoreSection');
+    const finalScoreSpan = document.getElementById('finalScore');
+    const finalTotalSpan = document.getElementById('finalTotal');
+    const studyTipsList = document.getElementById('studyTipsList');
+    const resetScoreBtn = document.getElementById('resetScoreBtn');
+
+    totalCardsSpan.textContent = total;
+    finalTotalSpan.textContent = total;
+
+    // Função para atualizar pontuação e dicas de estudo
+    function updateScoreAndTips() {
+      let correctCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (answeredCards[i]) correctCount++;
+      }
+      score = correctCount;
+      scoreDisplay.textContent = score;
+
+      // Se todas as perguntas foram respondidas, mostra a seção de pontuação
+      const allAnswered = answeredCards.every(v => v === true);
+      if (allAnswered) {
+        scoreSection.classList.add('visible');
+        finalScoreSpan.textContent = score;
+
+        // Gerar dicas de estudo baseadas nos módulos com erro
+        const wrongModules = [];
+        for (let i = 0; i < total; i++) {
+          if (!answeredCards[i]) {
+            const moduleName = flashcards[i].module;
+            if (!wrongModules.includes(moduleName)) {
+              wrongModules.push(moduleName);
+            }
+          }
+        }
+
+        if (wrongModules.length === 0) {
+          studyTipsList.innerHTML = `<li>🎉 Parabéns! Você acertou todas as questões! Revise os comandos gcloud para fixar.</li>
+                                     <li>🔧 Pratique os comandos no Cloud Shell para ganhar fluência.</li>`;
+        } else {
+          let tipsHtml = '';
+          wrongModules.forEach(mod => {
+            tipsHtml += `<li><strong>${mod}</strong> — Reveja os conceitos e pratique os comandos relacionados.</li>`;
+          });
+          tipsHtml += `<li>💡 Foque nos módulos acima e refaça os flashcards correspondentes.</li>`;
+          studyTipsList.innerHTML = tipsHtml;
+        }
+      } else {
+        scoreSection.classList.remove('visible');
+      }
+    }
+
+    // Função para marcar como acertada a carta atual
+    function markAsCorrect() {
+      if (!answeredCards[currentIndex]) {
+        answeredCards[currentIndex] = true;
+        updateScoreAndTips();
+      }
+    }
+
+    // função principal render
+    function renderCard() {
+      const card = flashcards[currentIndex];
+      const langData = card[currentLang];
+      if (!langData) return;
+
+      questionEl.textContent = langData.pergunta;
+      answerEl.textContent = langData.resposta;
+      answerEl.style.display = answerVisible ? 'block' : 'none';
+
+      // conteúdo extra: dica + exemplo prático (real world) - SEM o gcloud novamente
+      let tipHtml = `<div class="card-tip">💡 ${langData.dica}</div>`;
+      let exemploHtml = `<div class="real-world-example"><strong>📌 Exemplo real:</strong> ${langData.exemplo}</div>`;
+      extraContent.innerHTML = tipHtml + exemploHtml;
+
+      // Atualiza dica gcloud fixa (rodapé)
+      gcloudTipEl.innerHTML = `<code>${card.gcloud}</code> — comando prático para este tópico.`;
+
+      // contador e barra
+      counterEl.textContent = `${currentIndex+1} / ${total}`;
+      progressFill.style.width = `${((currentIndex+1)/total)*100}%`;
+
+      // Dica de agendamento e para não familiarizados com nuvem
+      extraNoteEl.innerHTML = `📋 <strong>Dica para quem não tem experiência com outras nuvens:</strong> comece com Compute Engine e Cloud Storage, que são os serviços mais fundamentais. Em empresas, esses serviços são usados para hospedar aplicações web (frontend/backend) e armazenar arquivos estáticos, como imagens e vídeos.`;
+
+      // Atualiza score display
+      updateScoreAndTips();
+    }
+
+    // trocar idioma
+    function setLanguage(lang) {
+      currentLang = lang;
+      if (lang === 'pt') {
+        langPt.classList.add('active');
+        langEn.classList.remove('active');
+      } else {
+        langEn.classList.add('active');
+        langPt.classList.remove('active');
+      }
+      answerVisible = false;
+      renderCard();
+    }
+
+    // eventos dos botões
+    function showAnswer() {
+      answerVisible = !answerVisible;
+      renderCard();
+      // Se a resposta foi revelada, automaticamente marca como acertada (após o usuário ver)
+      if (answerVisible) {
+        markAsCorrect();
+      }
+    }
+
+    function nextCard() {
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        answerVisible = false;
+        renderCard();
+      }
+    }
+
+    function prevCard() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        answerVisible = false;
+        renderCard();
+      }
+    }
+
+    // Resetar pontuação
+    function resetScore() {
+      answeredCards = new Array(total).fill(false);
+      score = 0;
+      scoreSection.classList.remove('visible');
+      updateScoreAndTips();
+      renderCard();
+    }
+
+    // navegação com teclado (setas)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextCard();
+      else if (e.key === 'ArrowLeft') prevCard();
+      else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        showAnswer();
+      }
+    });
+
+    // inicialização
+    renderCard();
+    updateScoreAndTips();
+
+    // listeners
+    showAnswerBtn.addEventListener('click', showAnswer);
+    nextBtn.addEventListener('click', nextCard);
+    prevBtn.addEventListener('click', prevCard);
+    langPt.addEventListener('click', () => setLanguage('pt'));
+    langEn.addEventListener('click', () => setLanguage('en'));
+    resetScoreBtn.addEventListener('click', resetScore);
+
+    console.log('ACE Flashcards - Capítulo 1 | Bilingue PT/EN com exemplos reais e pontuação');
+  })();
+</script>
+</body>
+</html>
